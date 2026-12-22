@@ -38,7 +38,7 @@ const str={type:'string'}
 function request(kind,input){
   const planning=kind==='plan'
   const properties=planning?{target:{type:'string',enum:input.deadlines.map(d=>d.planet)},dilemma:str,warning:str}:{reflection:str}
-  return {model,store:false,max_completion_tokens:245,
+  return {model,store:false,reasoning_effort:'none',max_completion_tokens:512,
     messages:[{role:'system',content:planning?planPrompt:recapPrompt},{role:'user',content:JSON.stringify(input)}],
     response_format:{type:'json_schema',json_schema:{name:'observer_'+kind,strict:true,
       schema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false}}}}
@@ -131,3 +131,4 @@ export default async function observer(req,res){
     return reply(503,{error:reason})
   }
 }
+

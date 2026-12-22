@@ -13,6 +13,8 @@ const stub=out=>async(url,opt)=>{
   assert.equal(url,'https://api.openai.com/v1/chat/completions')
   const body=JSON.parse(opt.body)
   assert.equal(body.store,false)
+  assert.equal(body.reasoning_effort,'none')
+  assert.ok(body.max_completion_tokens>=512)
   assert.equal(body.response_format.json_schema.strict,true)
   assert.deepEqual(body.response_format.json_schema.schema.properties.target.enum,['Studio','Sports Arena'])
   return Response.json({choices:[{message:{content:JSON.stringify(out)}}]})
@@ -48,3 +50,4 @@ for(const file of ['index.html','play.html']){
   assert(!source.includes('api.openai.com'))
 }
 console.log('Bounded input, response validation, offline behavior, origin and client-bundle checks passed')
+
