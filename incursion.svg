@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 463" role="img" aria-label="Incursion of Ambitions">
+<defs>
+ <linearGradient id="phosphor" x2="0" y2="1">
+   <stop stop-color="#ffefc0"/><stop offset=".44" stop-color="#ffda8e"/><stop offset="1" stop-color="#ffb650"/>
+ </linearGradient>
+ <path id="I" d="M0 0H24V100H0Z"/>
+ <path id="N" d="M0 100V0H22L62 59V0H84V100H63L22 41V100Z"/>
+ <path id="C" d="M78 33H55V21H23V79H55V67H78V83L61 100H16L0 84V16L16 0H62L78 16Z"/>
+ <path id="U" d="M0 0H23V78H58V0H81V84L65 100H16L0 84Z"/>
+ <path id="R" fill-rule="evenodd" d="M0 100V0H65L81 16V52L66 67L84 100H58L42 69H23V100ZM23 21V48H58V21Z"/>
+ <path id="S" d="M78 30H55V20H23V39H61L78 55V84L62 100H16L0 84V70H23V80H55V59H17L0 43V16L16 0H62L78 16Z"/>
+ <path id="O" fill-rule="evenodd" d="M0 16L16 0H65L81 16V84L65 100H16L0 84ZM23 21V79H58V21Z"/>
+ <path id="A" fill-rule="evenodd" d="M0 100L30 0H60L90 100H66L61 81H29L24 100ZM34 61H56L45 21Z"/>
+ <path id="M" d="M0 100V0H24L49 45L74 0H98V100H76V39L54 79H44L22 39V100Z"/>
+ <path id="B" fill-rule="evenodd" d="M0 0H64L79 15V39L69 49L81 61V85L66 100H0ZM22 19V40H56V19ZM22 59V81H58V59Z"/>
+ <path id="T" d="M0 0H82V21H53V100H29V21H0Z"/>
+ <path id="F" d="M0 0H78V20H23V42H64V62H23V100H0Z"/>
+ <path id="flare" d="M0 -49L6 -11L36 -29L12 -5L54 0L11 5L29 24L5 11L0 49L-5 11L-29 24L-11 5L-54 0L-12 -5L-36 -29L-6 -11Z"/>
+</defs>
+<g transform="translate(420 75)" fill="#ffcf78">
+ <g stroke="#ffcf78" fill="none">
+  <ellipse rx="129" ry="30" transform="rotate(-18)" stroke-width="3"/>
+  <path d="M-9 -25A55 55 0 1 0 -10 24M9 25A55 55 0 1 0 10 -24" stroke-width="6"/>
+  <path d="M-24 -36A43 43 0 0 0 -96 4M24 36A43 43 0 0 0 96 -4" stroke-width="2.5"/>
+ </g>
+ <circle cx="111" cy="-48" r="6"/><circle cx="-111" cy="48" r="6"/>
+ <use href="#flare"/>
+</g>
+<g fill="url(#phosphor)">
+ <g transform="translate(19 172) scale(1.084 1.066)">
+  <use href="#I"/><use href="#N" x="40"/><use href="#C" x="139"/><use href="#U" x="232"/><use href="#R" x="329"/><use href="#S" x="426"/><use href="#I" x="520"/><use href="#O" x="560"/><use href="#N" x="656"/>
+ </g>
+ <g fill="#ffcd79">
+  <path d="M21 316L328 314L338 317L328 320H21ZM819 316L512 314L502 317L512 320H819ZM354 317L363 309L372 317L363 325ZM486 317L477 309L468 317L477 325Z"/>
+  <g transform="translate(390 301) scale(.32 .33)"><use href="#O"/><use href="#F" x="111"/></g>
+ </g>
+ <g transform="translate(6 355) scale(1.085 1.066)">
+  <use href="#A"/><use href="#M" x="102"/><use href="#B" x="216"/><use href="#I" x="313"/><use href="#T" x="352"/><use href="#I" x="449"/><use href="#O" x="489"/><use href="#N" x="585"/><use href="#S" x="685"/>
+ </g>
+</g></svg>

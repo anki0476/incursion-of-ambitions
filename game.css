@@ -1,0 +1,341 @@
+#game{position:fixed;inset:0;z-index:2;color:#f7f3df;font:600 15px "Segoe UI",system-ui,sans-serif;--ink:#142039;--cream:#fff4d3;--amber:#ffd573;--soft:#c8cfdf;--green:#7ce9c5;pointer-events:none;--pad:clamp(10px,2vw,32px);background:linear-gradient(#15203743,transparent 16%,transparent 81%,#0b153332)}
+#game *{box-sizing:border-box}
+#game :where(h1,h2,p){margin:0}
+#game button{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-width:0;min-height:38px;height:auto;border-radius:11px;border:1px solid #ffffff33;background:#263353;padding:10px 14px;transition:background .15s,color .15s,transform .15s;line-height:1.22}
+#game button:enabled:hover{background:#394866;transform:translateY(-2px)}
+#game button:focus-visible{outline:3px solid white;outline-offset:3px}
+#game button:disabled{cursor:default;opacity:.55}
+#game svg{display:block;flex-shrink:0;width:1.26em;height:1.26em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+#game .bar,#game footer{display:flex;align-items:flex-start;position:absolute;left:var(--pad);right:var(--pad);justify-content:space-between;gap:10px}
+#game .bar{top:var(--pad)}
+#game footer{bottom:var(--pad);align-items:flex-end}
+#game .panel,#game .pin,#game .tool,#game #warp,#game .mainPin{background:#122039f5;box-shadow:0 5px 19px #12203a35,0 2px 3px #10213933,inset 0 0 0 1px #fff2;border:1px solid #121f37aa;border-radius:15px}
+#game #titlePlate{padding:11px 18px 12px 11px;text-align:left;display:flex;align-items:center;gap:12px}
+#game .seal{width:46px;height:46px;display:grid;place-items:center;color:#ffdb82;background:#30405b;border-radius:50%;box-shadow:inset 0 0 0 2px #eec67e73;font-size:23px}
+#game h1,#game h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.035em;line-height:1.08}
+#game h1{font-size:clamp(20px,1.94vw,33px)}
+#game small{font-size:10px;font-weight:750;text-transform:uppercase;color:var(--amber);letter-spacing:.135em;display:block;line-height:1.6}
+#game .tools{display:flex;gap:6px;align-items:center}
+#game #meters{display:grid;grid-template-columns:auto 78px 33px;align-items:center;gap:5px 8px;padding:10px 15px;line-height:1.3;font-size:12px;font-variant-numeric:tabular-nums}
+#meters b{text-align:right}
+#meters i{display:block;height:7px;background:#060f21;border-radius:10px;overflow:hidden}
+#meters i:before{display:block;content:'';width:var(--value);height:100%;border-radius:inherit;background:var(--green);transition:width .32s}
+#meters i:last-of-type:before{background:#ff8e74}
+#game .tool{width:43px;height:43px;min-height:0;padding:0;font-size:16px;border-radius:50%}
+#game #hudTime{position:absolute;left:50%;top:var(--pad);transform:translateX(-50%);padding:9px 19px;text-align:center;font-size:19px;font-variant-numeric:tabular-nums}
+#game #hudTime.urgent{background:#862e34;color:#fffbd6}
+#game #instruction{display:flex;padding:13px 18px;align-items:center;text-align:left;gap:12px;font-size:15px;max-width:min(60vw,530px)}
+#game #instruction svg{width:25px;height:25px;color:var(--amber)}
+#game #instruction span{display:block;color:var(--soft);font-size:12px;font-weight:500;margin-top:3px}
+#game .actions{display:flex;gap:9px;align-items:flex-end}
+#game #warp,#game .primary,#game .mainPin{font-weight:750;color:#2f241d;background:var(--amber);border:1px solid #ffe3a9;box-shadow:0 3px 0 #a86a35,0 5px 14px #18183444}
+#game #warp{font-size:16px;min-height:53px;padding:0 22px}
+#game #warp:enabled:hover,#game .primary:enabled:hover,#game .mainPin:enabled:hover{background:#ffe5a3}
+#game .anchor{position:absolute;transform:translate(-50%,-100%);text-align:center;white-space:nowrap}
+#game .pin,#game .mainPin{position:relative;border-radius:10px;min-height:33px;font-size:13px;padding:9px 13px}
+#game .pin:after,#game .mainPin:after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-6px;border-top:6px solid #152039;border-left:6px solid transparent;border-right:6px solid transparent}
+#game .mainPin:after{border-top-color:#b47c39;bottom:-9px}
+#game .complete{background:#226656;color:#c8ffe4;opacity:.97}
+#game .complete:after{border-top-color:#226656}
+#game .pin strong{color:#ffdc8b}
+#game #popup{position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;background:rgba(10,17,38,.59);backdrop-filter:blur(4px);padding:15px;z-index:6}
+#popup .panel{width:min(456px,100%);max-height:95dvh;overflow:auto;overscroll-behavior:contain;padding:26px;position:relative;box-shadow:0 18px 72px #0a0a234d;border-radius:22px}
+#popup .panel.wide{width:min(634px,100%)}
+#game h2{font-size:clamp(26px,3.1vw,38px);margin:6px 0 12px;color:#ffedc5}
+#game #popup p{color:#d4dbea;font-size:14px;line-height:1.5;margin:7px 0 15px;font-weight:450;text-wrap:pretty}
+#game #popup b{color:white}
+#game .choices{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+#game .choices button{flex:auto}
+#game .systems{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+#game .planet{flex-direction:column;gap:5px;background:#21304a;padding:16px 5px 11px}
+#game .planet.due{border-color:var(--amber)}
+#game .planet strong{font:700 18px Georgia,serif}
+#game .planet span{font-size:11px;color:#c7d2e7}
+#game .planet small{font-size:9px;letter-spacing:.04em}
+#game .orb{display:block;position:relative;width:58px;height:58px;border-radius:100%;box-shadow:inset -10px -11px 18px #0f143a99,0 0 22px color-mix(in srgb,var(--c) 23%,transparent);background:radial-gradient(ellipse 36% 19% at 33% 38%,#fff6 25%,transparent 90%),repeating-linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 75%,#263454) 13%,var(--c) 30%);margin:0 0 7px}
+#game .orb:after{content:'';position:absolute;width:139%;height:24%;left:-24%;top:34%;border:2px solid #f3dc97;border-top-color:transparent;transform:rotate(-26deg);border-radius:50%}
+#game #answer{display:flex;justify-content:center;gap:9px;padding:14px 0}
+#game #answer b{font-size:21px;padding:.36em;background:#25304a;border-radius:7px;min-width:1.86em;text-align:center}
+#game #answer b.next{color:var(--ink);background:var(--amber)}
+#game #answer b.got{color:var(--green);opacity:.54}
+#game .pad{display:flex;gap:10px;justify-content:center}
+#game .pad button{font-size:21px;flex:1;height:57px;padding:0}
+#game .pad .book{font-size:17px;font-family:Georgia,serif;position:relative;min-height:87px;background:var(--c);box-shadow:inset 5px 0 #0002;border-radius:4px 9px 9px 4px}
+#game .book:before{content:'';position:absolute;inset:13px 4px;border-block:3px double #ffd68e}
+#game #gauge{border-radius:14px;background:#080e1e;height:30px;margin:27px 0;position:relative}
+#game #gauge i{position:absolute;top:0;height:100%;border-radius:12px;background:#51caa7}
+#game #gauge b{position:absolute;top:-5px;height:40px;width:6px;background:#fff9dd;box-shadow:0 0 9px #ffffb5cc;border-radius:5px}
+#game .between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#game #feedback{min-height:20px;font-size:13px;color:#ffcf7e;margin:15px 0 5px}
+#game #runway{position:relative;height:clamp(127px,28dvh,207px);border:1px solid #577499;border-radius:15px;overflow:hidden;margin:10px 0;background:linear-gradient(180deg,#0d122a,#202f55);box-shadow:inset 0 0 24px #0c1629}
+#runway:before,#runway:after{content:"";position:absolute;top:0;bottom:0;left:33.333%;width:2px;background:repeating-linear-gradient(#b3d4ff50 0 12px,transparent 12px 23px)}
+#runway:after{left:66.666%}
+#gateRow{position:absolute;display:flex;align-items:center;width:100%;transform:translateY(-50%);z-index:1}
+#game #gateRow i{flex:1;text-align:center;font:700 26px/1 "Segoe UI",sans-serif;color:#74ffff;text-shadow:0 0 14px #00dafa}
+#gateRow i:not(.beacon):before{content:"";display:block;margin:auto;width:62%;height:12px;border:2px solid #f17794;border-radius:4px;background:repeating-linear-gradient(125deg,#c34465 0 8px,#4b2541 8px 16px)}
+#runway .stopLine{position:absolute;top:49%;height:23%;width:100%;background:#24d99040;border-block:2px dashed #5de8ba}
+#game #rover{position:absolute;transform:translate(-50%,-50%);transition:left .2s,top .26s;height:28%;z-index:2;filter:drop-shadow(0 6px 6px #070921aa)}
+#game #rover svg{height:100%;width:auto;stroke:none}
+#game #brake{width:100%;min-height:44px}
+#game #brake.aligned{background:var(--green);color:var(--ink);box-shadow:0 0 24px #7ce9c555}
+#game .steer{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#game .steer button{padding:10px 3px;font-size:clamp(11px,3vw,14px)}
+#game #count{font-variant-numeric:tabular-nums;color:var(--amber)}
+#game #toast{position:absolute;left:50%;top:15%;transform:translateX(-50%);padding:10px 17px;text-align:center;max-width:90vw;z-index:4;font-size:14px}
+#game #transit{position:absolute;inset:0;pointer-events:auto;background:radial-gradient(ellipse,#fff7cf,#76e7d8 22%,#303264 62%,#11213d 100%);z-index:8;animation:warpIn .58s ease-in-out forwards}
+#game.jumping #transit{background:transparent;animation:none}
+#game.jumping :is(#pins,#bearing,#compass,#toast,#keys,.bar,footer){visibility:hidden}
+@keyframes warpIn{0%,100%{opacity:0}42%{opacity:1}59%{opacity:1}}
+body.playing{position:fixed;inset:0;overscroll-behavior:none}
+body.playing>canvas{cursor:crosshair}
+body.playing #game button{touch-action:manipulation}
+body.playing #status{z-index:9}
+#game .muted{color:var(--soft)}
+#game .result{background:#0b1428;border-radius:11px;margin:5px 0;padding:10px 14px;font-size:14px}
+@media(max-width:900px){
+ #game #meters{grid-template-columns:auto 44px 29px;font-size:11px;padding:9px}
+ #game #titlePlate{padding:9px 12px}
+ #game .seal{width:34px;height:34px;font-size:18px}
+ #game .tool{width:35px;height:35px}
+ #game .pin{font-size:12px}
+ #game #instruction{padding:10px 13px;font-size:13px}
+}
+@media(max-width:680px){
+ #game .seal,#game #instruction svg{display:none}
+ #game h1{font-size:18px}
+ #game small{font-size:9px;letter-spacing:.075em}
+ #game #meters{grid-template-columns:39px 32px 27px;gap:5px 2px;font-size:10px;padding:8px}
+ #game .tools{gap:4px}
+ #game #help{display:none}
+ #game .tool{width:32px;height:32px}
+ #game #hudTime{top:69px;font-size:14px;padding:6px 11px}
+ #game #hudTime small{display:inline;margin-right:6px}
+ #game .planet strong{font-size:15px}
+ #game .planet span{font-size:10px}
+ #game .actions{flex-direction:column-reverse}
+ #game #warp{font-size:13px;min-height:41px;padding:0 11px;border-radius:10px}
+ #game #instruction{font-size:12px}
+ #game #instruction span{font-size:10px}
+ #game .pin,#game .mainPin{font-size:11px;padding:7px 8px;min-height:32px}
+ #game .anchor .pin svg{display:none}
+ #game .systems{gap:6px}
+ #game #popup .panel{padding:18px}
+ #game .orb{width:46px;height:46px}
+ #game #toast{width:max-content;top:19%}
+}
+@media(max-height:525px){
+ #game{--pad:7px}
+ #game #titlePlate,#game #instruction{padding:6px 11px}
+ #game #instruction span,#game .seal,#game #instruction svg{display:none}
+ #game #warp{min-height:36px;font-size:13px;padding:0 14px}
+ #game .pin,#game .mainPin{font-size:11px;min-height:28px;padding:6px 9px}
+ #game #popup .panel{padding:15px 21px;max-height:92dvh}
+ #game .planet{padding:8px}
+ #game .orb{width:29px;height:29px;margin:0}
+ #game .systems{grid-template-columns:repeat(3,1fr)}
+ #game .planet span{display:none}
+ #game h2{font-size:24px}
+ #game #popup p{margin:3px 0 7px}
+ #game #answer{padding:6px 0}
+ #game #hudTime{padding:5px 9px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#game *{transition:none!important;animation:none!important}}
+body.playing #game [hidden]{display:none!important}
+#game .anchor:has([data-station="3"]) button:after{top:-6px;border-top:none;border-bottom:6px solid #152039}
+#game .anchor:has([data-station="3"]) .mainPin:after{border-bottom-color:var(--amber)}
+#game #wires{display:flex;align-items:center;justify-content:center;gap:9px;margin:17px 0}
+#game #wires span{color:var(--green);font-weight:800;font-size:12px;width:29px;text-align:center}
+#game #wires:not(.ready) span:last-child{color:#a9bad3}
+#game #grid{display:grid;grid-template-columns:repeat(3,1fr);width:min(232px,37vh,55vw);gap:3px}
+#game #grid button{background:#223554;padding:0;position:relative;border-radius:7px;aspect-ratio:1;min-height:0;display:block}
+#game #grid button:hover{transform:none;background:#30496c;border-color:var(--amber)}
+#game #grid svg{height:100%;width:100%;stroke:#a1b6d0;stroke-width:6;stroke-linecap:butt}
+#game #grid circle{stroke-width:3;fill:#263856}
+#game #grid .powered{background:#1b4954}
+#game #grid .powered svg{stroke:var(--green)}
+#game #grid small{position:absolute;top:3px;left:6px;font-size:10px;color:#b8c9dc}
+#game .uploads{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:18px 0}
+#game .uploads button{padding:14px 6px;font-size:14px}
+#game .uploads .attached{background:#206355;opacity:1;color:#adffd9}
+#game .anchor.exit button:after{top:-6px;bottom:auto;border-top:none;border-bottom:6px solid #152039}
+#game .anchor.exit .mainPin:after{border-bottom-color:var(--amber)}
+@media(max-width:370px){
+ #game h1{font-size:16px}
+ #game #titlePlate{padding:8px}
+ #game .bar{gap:4px}
+ #game #audio{display:none}
+}
+@media(min-width:681px) and (max-width:796px){
+ #game #titlePlate{padding:9px 12px}
+ #game .seal{display:none}
+ #game #meters{grid-template-columns:auto 35px 30px}
+ #game #hudTime{left:45%}
+}
+@media(max-width:490px){
+ #game .pin.complete::before{content:"✓"}
+ #game .pin.complete{font-size:10px}
+ #game #endDay{padding:7px 11px;font-size:13px}
+}
+#game .planet[data-planet="5"]{grid-column:1/-1;flex-direction:row;gap:15px;padding:9px}
+#game .planet[data-planet="5"] .orb{height:29px;width:29px;margin:0 4px}
+#game:has(#race) #pins,#game:has(#race) footer,#game:has(#race) #popup .between,#game:has(#race) #popup h2{display:none}
+#game #popup:has(#race){background:transparent;backdrop-filter:none;place-items:end center;pointer-events:none;padding:var(--pad)}
+#game #popup:has(#race) .panel{width:min(485px,100%);padding:16px 18px 12px;border-radius:17px;pointer-events:auto}
+#game #popup:has(#race) .choices{position:absolute;right:16px;bottom:9px;margin:0}
+#game #popup:has(#race) .choices button{min-height:22px;padding:3px 9px;font-size:12px}
+#race .eventLabel{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+#race #score{color:var(--amber);white-space:nowrap}
+#race .eventActions{display:flex;gap:7px;margin:10px 0}
+#game #race button{flex:1;padding:10px 6px;font-size:14px;background:#33486c;font-weight:750;touch-action:manipulation}
+#game #race button:hover{background:#46638d;transform:none}
+#game #race button.ready{background:var(--green);color:var(--ink)}
+#game #race #feedback{margin:0 61px 0 0;line-height:20px;font-size:13px}
+@media(max-width:580px){
+ #game .systems{grid-template-columns:repeat(2,1fr)}
+ #game .planet{padding:9px 3px}
+ #game .planet .orb{height:30px;width:30px}
+ #game #race button{font-size:12px}
+ #game .eventLabel{font-size:12px}
+ #game:has(#race) h1{font-size:16px}
+}
+@media(max-height:490px){
+ #game #popup:has(#race) .panel{padding:8px 12px 6px}
+ #game #race .eventActions{margin:4px 0}
+ #game #race button{min-height:30px;padding:6px 4px}
+ #game #popup:has(#race) .choices{bottom:5px}
+}
+#game #print,#game #tiles{width:min(100%,53dvh);margin:auto;display:block;height:auto;border:6px solid #ffe9c1;box-shadow:0 0 0 2px #b77543,0 7px 15px #060f2155;cursor:default}
+#game #inks{display:flex;gap:5px;margin:16px 0 10px}
+#game #inks button{flex:1;font-size:13px;padding:8px 0;gap:5px}
+#game #inks i{width:17px;height:17px;border-radius:50%;border:1px solid #fff7}
+#game #inks button[aria-pressed=true]{background:#433849;border-color:var(--amber);color:var(--amber)}
+#game #place{width:100%;min-height:46px}
+#game #tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#17213b;gap:3px}
+#game #tiles button{border-radius:0;position:relative;display:block;overflow:hidden;border:0;padding:0;opacity:1;touch-action:manipulation;transform:none}
+#game #tiles canvas{width:100%;height:auto;cursor:pointer;transition:transform .16s;pointer-events:none}
+#game #tiles span{position:absolute;bottom:6px;right:6px;font-size:12px;border-radius:6px;background:#121d37d9;color:white;padding:2px 6px}
+#game #tiles :disabled:after,#game #tiles :enabled:hover:after{content:'';position:absolute;inset:0;border:3px solid var(--green)}
+#game #tiles :enabled:hover:after{border-color:var(--amber)}
+#game #tiles :disabled span,#game #tiles.hung :disabled:after{display:none}
+#game #tiles.hung{gap:0}
+#game #mat{margin:13px 0 7px;color:var(--amber);font-size:13px}
+#game #lens{height:8px;margin:13px 0 12px;background:linear-gradient(to right,#050f24 34%,#4ebda5 34% 66%,#050f24 66%);border-radius:6px;position:relative}
+#game #finder{background:var(--amber);position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:18px;border:2px solid #102039;border-radius:4px}
+#game #race:has(.ready) #finder{background:var(--green);border-color:#fff}
+#game #savePrint{color:var(--cream);font-size:13px;align-self:center;padding:4px 9px;text-decoration:none}
+#game #savePrint:hover{text-decoration:underline}
+@media(max-width:435px){#game #inks button{font-size:11px}#game #inks i{width:12px;height:12px}}
+@media(max-height:590px){#game #print,#game #tiles{width:min(100%,40dvh)}#popup .panel:has(#print,#tiles){padding:12px}#game #popup .panel:has(#print,#tiles) p{font-size:12px;margin:5px 0 8px}}
+@media(min-width:681px){
+ #game:has(#shutter) #hudTime{top:calc(var(--pad) + 78px);left:var(--pad);transform:none;padding:6px 11px;font-size:14px}
+ #game:has(#shutter) #hudTime small{display:inline;margin-right:6px}
+}
+@media(max-height:525px){
+ #game:has(#shutter) #hudTime{top:calc(var(--pad) + 56px)}
+}
+/* Walking view leaves the cobbles and the character clear of destination text. */
+body.playing>canvas{touch-action:none}
+#game #compass,#game.following #pins{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:8px;left:var(--pad);top:calc(var(--pad) + 82px)}
+#game #compass{left:auto;right:var(--pad);flex-direction:row;align-items:center;top:calc(var(--pad) + 68px)}
+#game #compass .tool{width:36px;height:36px;font-size:14px}
+#game #trail{padding:7px 12px 7px 9px;gap:6px;min-height:36px;border-radius:21px;color:var(--amber);font-size:14px}
+#game #trail[aria-pressed=true]{background:var(--amber);color:var(--ink)}
+#game #trail.saved{color:var(--green)}
+#game #bearing{position:absolute;top:64%;left:50%;width:0;height:0;display:grid;place-content:center;filter:drop-shadow(0 1px 2px #11182d)}
+#game #bearing svg{color:#fff8dd;fill:#ffb02d;stroke-width:1.5;width:32px;height:32px;transform:rotate(var(--dir)) translateY(clamp(-130px,-14vh,-65px)) rotate(-45deg)}
+#game #bearing b{position:absolute;top:clamp(38px,7.5vh,82px);width:max-content;left:50%;transform:translateX(-50%);font-size:13px;border-radius:15px;background:#122039d9;padding:4px 9px;color:#ffda79}
+#game.following .anchor{position:static;transform:none}
+#game.following .anchor button{border-radius:12px;font-size:13px;padding:9px 14px;gap:8px}
+#game.following .anchor button:after{display:none}
+#game .planet strong svg{display:inline-block;color:var(--amber);vertical-align:middle;width:1em;height:1em;margin-left:4px}
+#game #toast{z-index:7;pointer-events:none}
+#game .plan{margin-top:13px}
+#game .plan strong{font:700 18px Georgia,serif;color:var(--amber)}
+#game .plan span{display:block;line-height:1.4;margin-top:4px;font-size:13px;color:var(--soft)}
+#game .planet em{font:600 11px "Segoe UI",sans-serif;color:var(--green)}
+#game .planet em.danger{color:#ff9a8c}
+#game.pressure:before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 56px #ea483098;animation:warn 1.25s ease-in-out alternate infinite}
+@keyframes warn{to{opacity:.33}}
+@media(max-width:530px){#game .planet em{font-size:10px}#game #popup .plan span{font-size:12px}}
+@media(max-width:900px),(max-height:535px){
+ #game #compass,#game.following #pins{top:calc(var(--pad) + 66px);gap:6px}
+ #game.following .anchor button{font-size:12px;min-height:31px;padding:7px 10px}
+ #game #compass .tool{width:31px;height:31px;font-size:13px}
+ #game #trail{font-size:12px;min-height:31px;padding:6px 9px}
+}
+@media(max-width:680px){
+ #game #compass,#game.following #pins{top:calc(var(--pad) + 59px)}
+ #game:has(#hudTime:not([hidden])) #compass,#game.following:has(#hudTime:not([hidden])) #pins{top:calc(var(--pad) + 92px)}
+ #game.following .anchor .pin svg{display:block}
+ #game #toast{top:36%;font-size:12px}
+}
+@media(max-height:525px){
+ #game #compass,#game.following #pins{top:calc(var(--pad) + 57px)}
+ #game.following .anchor button{padding:6px 10px;min-height:28px}
+}
+/* The atlas previews are renders of the same geometry used during play. */
+#game .planet{position:relative;overflow:hidden;padding:0 0 9px;gap:4px}
+#game .planet:before{content:"";width:100%;height:clamp(45px,9.7vh,84px);background:linear-gradient(transparent 64%,#12203970),var(--place) center/cover;display:block;margin-bottom:3px}
+#game .planet.due{background:#283659;box-shadow:inset 0 0 0 1px #ffd57348}
+#game .planet:hover{background:#374a73}
+#game .planet .orb{position:absolute;left:11px;top:8px;width:21px;height:21px;box-shadow:0 0 6px #122039c7,inset -3px -4px 8px #0f143a99}
+#game .planet .orb:after{border-width:1px}
+#game .planet[data-planet="5"]{padding:0 9px 0 0;justify-content:flex-start}
+#game .planet[data-planet="5"]:before{width:29%;height:50px;margin:0 0 0 0}
+#game .planet[data-planet="5"] .orb{margin:0;width:21px;height:21px}
+#game #keys{display:none;position:absolute;bottom:var(--pad);left:50%;transform:translateX(-50%);gap:6px;font-size:12px;align-items:center;padding:11px 17px;color:var(--soft);white-space:nowrap}
+#game kbd{font:700 11px "Segoe UI",sans-serif;color:#fff8da;background:#fff1;border:1px solid #ffffff26;border-bottom-width:2px;border-radius:6px;padding:3px 6px;margin-left:6px}
+#game kbd:first-child{margin-left:0}
+@media(min-width:1190px) and (min-height:610px){
+ #game.following:not(:has(#popup:not([hidden]),#hudTime:not([hidden]))) #keys{display:flex}
+}
+@media(max-width:535px),(max-height:680px){
+ #game .planet:before{height:clamp(31px,6.4vh,49px)}
+ #game .planet{padding-bottom:6px;gap:3px}
+ #game .planet[data-planet="5"]{gap:8px}
+ #game .planet[data-planet="5"]:before{height:37px;width:24%}
+ #game .planet .orb,#game .planet[data-planet="5"] .orb{width:14px;height:14px;left:7px;top:6px}
+ #game .planet small{font-size:8.6px}
+ #game #popup .panel.wide{padding:14px}
+}
+/* Emergency receiver and the live, non-blocking countdown share the same signal colors. */
+#game #broadcast{position:fixed;inset:0;z-index:24;background:#070403;color:#ffbd67;pointer-events:auto;isolation:isolate}
+#game #broadcast canvas{position:absolute;width:100%;height:100%;inset:0;cursor:default;pointer-events:none}
+#game .rx-speech{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#game .rx-actions{position:absolute;right:calc(min(3.7vw,4.8vh) + 1.8vw);bottom:calc(min(3.7vw,4.8vh) + 31px);transform:translateY(50%);display:flex;align-items:center;gap:12px}
+#game .rx-actions button{padding:8px 15px;font:700 13px Consolas,"Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid #e5a45ba6;color:#ffc579;border-radius:4px;background:#2c190eaa;min-height:34px}
+#game .rx-actions .rx-go{background:#ffb65a;color:#170c04;border-color:#ffdf96}
+#game .rx-actions button:hover,#game .rx-actions button:focus-visible{background:#ffe7af;color:#140902;box-shadow:0 0 14px #ff7e1966}
+#game #hudTime.urgent{background:#220e09;color:#ffe5ad;font-family:Consolas,"Courier New",monospace;border:1px solid #f89a41;box-shadow:inset 0 0 20px #e4731930,0 0 13px #ff3a1d5c;border-radius:6px;padding-inline:15px}
+#game #hudTime.urgent small{color:#ffae56;text-shadow:0 0 8px #ff5e1a7a}
+#game #hudTime.urgent small:before{content:'⚠ ';letter-spacing:0}
+#game #count.rxUrgent{color:#ffb557;background:#461b0c;border:1px solid #ef914c;border-radius:5px;padding:4px 8px;font:700 13px Consolas,"Courier New",monospace;text-align:center}
+#game.pressure #popup .panel{border-color:#ffa453;box-shadow:0 0 22px #f64a142a}
+#game.pressure:before{z-index:6;pointer-events:none}
+#game.pressure:has(#popup:not([hidden])) #popup:not(:has(#race)) .between{gap:5px;flex-wrap:wrap}
+@media(max-aspect-ratio:1/1){
+ #game .rx-actions{left:0;right:0;justify-content:center;gap:7px}
+ #game .rx-actions button{padding:8px 10px;font-size:clamp(10px,2.9vw,13px);letter-spacing:.018em}
+}
+@media(max-height:489px){
+ #game .rx-actions{bottom:calc(min(3.7vw,4.8vh) + 22px);gap:6px}
+ #game .rx-actions button{font-size:11px;padding:6px 10px;min-height:29px}
+}
+@media(max-width:840px){
+ #game #hudTime.urgent{font-size:14px;padding:6px 9px}
+ #game #hudTime.urgent small{letter-spacing:.04em;font-size:9px}
+ #game #count.rxUrgent{font-size:11px}
+}
+.planetTags{display:none;position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.in-orbit .planetTags{display:block}
+.in-orbit:has(#popup:not([hidden])) .planetTags{display:none}
+.planetTag{position:absolute;top:0;left:0;width:max-content;padding:8px 15px 8px 30px;color:#fffaff;border-radius:5px;background:linear-gradient(107deg,#0e162ced,#151832ec);box-shadow:0 4px 18px #040b2266;border:1px solid color-mix(in srgb,var(--ink) 66%,transparent);font:750 clamp(11px,1.04vw,16px)/1.2 'Segoe UI',system-ui,sans-serif;letter-spacing:.107em;text-transform:uppercase}
+.planetTag:before{content:'';position:absolute;left:13px;top:50%;width:7px;height:7px;transform:translateY(-50%) rotate(45deg);background:var(--ink);box-shadow:0 0 9px var(--ink)}
+.planetTag:after{content:'';position:absolute;top:100%;left:50%;width:1px;height:clamp(10px,2.8vh,30px);background:linear-gradient(var(--ink),#fff7);box-shadow:0 0 4px #19203b}
+.planetTag.below:after{top:auto;bottom:100%}
+@media(max-height:480px),(max-width:560px){.planetTag{padding:6px 10px 6px 24px;letter-spacing:.076em}.planetTag:before{left:10px}}
+
+
+
+
+
